@@ -20,8 +20,12 @@ to be configured.
 ## Install
 
 ```console
-python -m pip install "httk-workflow-abinit[atomistic]"
+python -m pip install "httk-workflow-abinit[atomistic] @ git+https://github.com/httk/httk-workflow-abinit"
 ```
+
+*httk-workflow-abinit* is not on PyPI yet, so it is installed from its GitHub
+repository; the `httk2` metapackage has no extra for it (its only code
+extra is `httk2[vasp]`).
 
 The `atomistic` extra (*httk-atomistic*) is needed only to write inputs from
 structures.
@@ -49,9 +53,13 @@ energy=$(httk_abinit_energy --unit ev)
 ```
 
 A complete example workflow package, `abinit.scf`, is in
-[`workflows/abinit-scf`](workflows/abinit-scf); `httk plugin install` of this
-repository installs it. The API is documented in [`docs/usage.md`](docs/usage.md)
-and at [docs.httk.org/httk-workflow-abinit](https://docs.httk.org/httk-workflow-abinit/).
+[`workflows/abinit-scf`](workflows/abinit-scf); install it with
+
+```console
+httk plugin install git+https://github.com/httk/httk-workflow-abinit
+```
+
+The API is documented in [`docs/usage.md`](docs/usage.md) and at [docs.httk.org/httk-workflow-abinit](https://docs.httk.org/httk-workflow-abinit/).
 
 ## Running tests
 

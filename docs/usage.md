@@ -8,8 +8,12 @@ Bash ABINIT API, whose `httk_abinit_*` functions call the same code through the
 ## Install
 
 ```console
-python -m pip install "httk-workflow-abinit[atomistic]"
+python -m pip install "httk-workflow-abinit[atomistic] @ git+https://github.com/httk/httk-workflow-abinit"
 ```
+
+*httk-workflow-abinit* is not on PyPI yet, so it is installed from its GitHub
+repository; the `httk2` metapackage has no extra for it (its only code
+extra is `httk2[vasp]`).
 
 The distribution depends on *httk-core* and *httk-workflow*. Installing it
 registers the `abinit` code through the `httk.registry.codes.abinit`
@@ -112,6 +116,7 @@ diagnostic code when the calculation is not clean. Install it with
 `httk job new DIR`:
 
 ```console
+httk plugin install git+https://github.com/httk/httk-workflow-abinit
 httk workspace set -w WORKSPACE abinit.command=abinit
 httk job new --install abinit.scf --input structure=POSCAR --file Si.psp8=Si.psp8 \
     --parameter 'pseudopotentials={"Si": "Si.psp8"}'
@@ -124,11 +129,17 @@ Its parameters are `pseudopotentials` (species name to file name), `ecut_ha`
 `abinit.command` (default `abinit`) and `abinit.pseudo_dir` (default: the job's
 `files/`) say how to run ABINIT and where the pseudopotential files are.
 
+A step whose manager was lost, for example one drained at the end of an
+allocation, is restarted: the package declares `[workflow.retry_policy]` with
+`retry_on = ["owner_lost"]` and at most three attempts per activation.
+
 ## Collecting
 
 {py:func}`~httk.codes.abinit.collect.read_total_energy` reads the converged total
 energy of a `run.abo` as a {py:class}`httk.core.DataRecord` of the property
-`https://schemas.httk.org/defs/v0.1/properties/core/total_energy` in eV.
+`https://schemas.httk.org/defs/v0.1/properties/core/total_energy` in eV. It
+refuses an output without a converged energy, and one that never reached
+`Calculation completed.`
 
 The `abinit.scf` hook shows how a workflow's `collect.py` locates the file with
 `record.result_file` and returns the role mapping:

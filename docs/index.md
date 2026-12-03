@@ -21,8 +21,12 @@ the example workflow package `abinit.scf`.
 ## Install
 
 ```console
-python -m pip install "httk-workflow-abinit[atomistic]"
+python -m pip install "httk-workflow-abinit[atomistic] @ git+https://github.com/httk/httk-workflow-abinit"
 ```
+
+*httk-workflow-abinit* is not on PyPI yet, so it is installed from its GitHub
+repository; the `httk2` metapackage has no extra for it (its only code
+extra is `httk2[vasp]`).
 
 ```{toctree}
 :maxdepth: 2
