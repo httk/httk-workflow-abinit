@@ -20,12 +20,14 @@ to be configured.
 ## Install
 
 ```console
-python -m pip install "httk-workflow-abinit[atomistic] @ git+https://github.com/httk/httk-workflow-abinit"
+python -m pip install "httk-workflow-abinit[atomistic]"
 ```
 
-*httk-workflow-abinit* is not on PyPI yet, so it is installed from its GitHub
-repository; the `httk2` metapackage has no extra for it (its only code
-extra is `httk2[vasp]`).
+or, together with the rest of *httk₂*, through the metapackage's `abinit` extra:
+
+```console
+python -m pip install "httk2[abinit]"
+```
 
 The `atomistic` extra (*httk-atomistic*) is needed only to write inputs from
 structures.
