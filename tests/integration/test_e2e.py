@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 
 from conftest import DATA, SILICON_POSCAR, abinit_command, requires_abinit
+from httk import store
 
 pytestmark = [requires_abinit, pytest.mark.slow]
 
@@ -20,8 +21,6 @@ pytestmark = [requires_abinit, pytest.mark.slow]
 def test_abinit_scf_runs_abinit_and_collects_the_total_energy(
     tmp_path: Path, installed_plugin: None, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    pytest.importorskip("httk.atomistic")
-    store = pytest.importorskip("httk.store")
     from httk.core import DataRecord, Run
     from httk.core.cli import CLIContext
     from httk.workflow import TaskManager, Workspace

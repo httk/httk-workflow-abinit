@@ -10,8 +10,6 @@ import pytest
 from conftest import DATA, SILICON_POSCAR, abinit_command, requires_abinit
 from httk.codes.abinit import parse_abinit_output, write_abinit_input
 
-pytest.importorskip("httk.atomistic")
-
 _ROCKSALT_POSCAR = """NaCl
 5.64
 0.0 0.5 0.5

@@ -66,6 +66,8 @@ The API is documented in [`docs/usage.md`](docs/usage.md) and at [docs.httk.org/
 ## Running tests
 
 `make test` runs the normal profile; `make ci` runs formatting, lint, both type
-checkers and the extended tests. The end-to-end test runs the real `abinit` only
-when `HTTK_TEST_ABINIT_COMMAND` names it or `abinit` is on `PATH`, and skips
-otherwise.
+checkers and the extended tests. The end-to-end test, which collects into
+*httk-store*, is in `tests/integration/`; run it with `make test-integration`
+(needs *httk-store*) or `make test-all`/`make ci-all`. It runs the real `abinit`
+only when `HTTK_TEST_ABINIT_COMMAND` names it or `abinit` is on `PATH`, and
+skips otherwise.

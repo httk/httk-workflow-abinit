@@ -9,11 +9,11 @@ from typing import Any, cast
 import pytest
 from httk.workflow.collecting import JobRecord
 
-from conftest import DATA
+from conftest import DATA, REPO_ROOT
 from httk.codes.abinit import HA_TO_EV
 from httk.codes.abinit.collect import read_total_energy
 
-HOOK = Path(__file__).parents[1] / "workflows" / "abinit-scf" / "collect.py"
+HOOK = REPO_ROOT / "workflows" / "abinit-scf" / "collect.py"
 JOB_ID = "12345678-1234-4234-8234-123456789abc"
 
 

@@ -13,7 +13,6 @@ pytestmark = pytest.mark.slow
 def test_invalid_input_options_fail_as_input_invalid(
     tmp_path: Path, installed_plugin: None, parameters: dict[str, object]
 ) -> None:
-    pytest.importorskip("httk.atomistic")
     from httk.workflow import TaskManager, Workspace
     from httk.workflow.collecting import job_records
     from httk.workflow.scaffold import new_job
